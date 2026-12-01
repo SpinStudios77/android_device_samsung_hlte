@@ -24,8 +24,8 @@ TARGET_INIT_VENDOR_LIB := libinit_hlte
 # Kernel
 TARGET_KERNEL_CONFIG := lineage_hlte_bcm2079x_defconfig
 
-# NFC
-include $(COMMON_PATH)/nfc/bcm2079x/board.mk
+# NFC: disabled, see device.mk
+# include $(COMMON_PATH)/nfc/bcm2079x/board.mk
 
 # Radio/RIL
 include $(COMMON_PATH)/radio/single/board.mk
