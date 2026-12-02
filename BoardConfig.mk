@@ -20,6 +20,8 @@ TARGET_OTA_ASSERT_DEVICE := hlte,hltespr,hltexx
 
 # Init
 TARGET_INIT_VENDOR_LIB := libinit_hlte
+# Lineage 22+ init takes the vendor init lib from this soong config variable.
+$(call soong_config_set,libinit,vendor_init_lib,//device/samsung/hlte:libinit_hlte)
 
 # Kernel
 TARGET_KERNEL_CONFIG := lineage_hlte_bcm2079x_defconfig
