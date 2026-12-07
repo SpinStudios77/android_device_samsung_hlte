@@ -23,9 +23,9 @@ $(call inherit-product, vendor/samsung/hlte/hlte-vendor.mk)
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
-# NFC: disabled. hardware/broadcom/nfc (nfc_nci.bcm2079x, nfc@1.0-impl-bcm) does
-# not exist for LineageOS 23 and the platform NFC stack dropped Broadcom.
-# $(call inherit-product, device/samsung/hlte-common/nfc/bcm2079x/product.mk)
+# NFC: Broadcom BCM2079x through the legacy nfc_nci HAL (hardware/broadcom/nfc, kept
+# building on LineageOS 23.2 by Android-ThreeTen-Project) behind HIDL nfc@1.0.
+$(call inherit-product, device/samsung/hlte-common/nfc/bcm2079x/product.mk)
 
 # Common hlte
 $(call inherit-product, device/samsung/hlte-common/hlte.mk)

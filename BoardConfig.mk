@@ -26,8 +26,8 @@ $(call soong_config_set,libinit,vendor_init_lib,//device/samsung/hlte:libinit_hl
 # Kernel
 TARGET_KERNEL_CONFIG := lineage_hlte_bcm2079x_defconfig
 
-# NFC: disabled, see device.mk
-# include $(COMMON_PATH)/nfc/bcm2079x/board.mk
+# NFC
+include $(COMMON_PATH)/nfc/bcm2079x/board.mk
 
 # Radio/RIL
 include $(COMMON_PATH)/radio/single/board.mk
