@@ -1,0 +1,17 @@
+[
+  {
+    "datetime": 1796786242,
+    "files": [
+      {
+        "filename": "lineage-23.2-20261209-UNOFFICIAL-hlte.zip",
+        "os_patch_level": "2026-11-01",
+        "os_sdk_level": 36,
+        "sha256": "ecf57bde63858b5f7f5aeb1af3fa07dd4fa8eebbf04f3c9e03b104ccdb660d31",
+        "size": 811820037,
+        "url": "https://github.com/SpinStudios77/android_device_samsung_hlte/releases/download/lineage-23.2-beta1/lineage-23.2-20261209-UNOFFICIAL-hlte.zip"
+      }
+    ],
+    "type": "unofficial",
+    "version": "23.2"
+  }
+]
