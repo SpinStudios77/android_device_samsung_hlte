@@ -1,16 +1,19 @@
 #!/bin/bash
-# add-release.sh - add a published GitHub release of the hlte ROM to the Updater feed (hlte.json).
-# Run it after the release is published, then commit and push hlte.json.
+# add-release.sh - add a published GitHub release of the ROM to the Updater feed of its device
+# (updater/<device>.json, e.g. hlte.json or hltekor.json). Run it after the release is published,
+# then commit and push the feed file.
 #
 # Usage: updater/add-release.sh <rom zip> <release tag> [asset name]
 #   rom zip     the exact zip that was uploaded to the release (its sha256 and size go in the feed)
-#   release tag the GitHub release tag, e.g. lineage-23.2-beta2
+#   release tag the GitHub release tag, e.g. lineage-23.2-beta3
 #   asset name  the file name of the release asset, if it differs from the zip's name
+# The device is read from the asset name (lineage-<version>-<date>-UNOFFICIAL-<device>.zip);
+# set DEVICE=<codename> to override it.
 
 set -eu
 
 REPO_URL=https://github.com/SpinStudios77/android_device_samsung_hlte
-FEED="$(dirname "$(readlink -f "$0")")/hlte.json"
+FEED_DIR="$(dirname "$(readlink -f "$0")")"
 
 # zip_meta - read one key from the OTA zip's META-INF/com/android/metadata.
 # @param $1 zip path
@@ -20,16 +23,27 @@ zip_meta() {
     unzip -p "$1" META-INF/com/android/metadata | sed -n "s/^$2=//p"
 }
 
-# main - build the feed entry for the zip and put it first in hlte.json (replacing an entry with the
-# same sha256, so running it twice is harmless).
+# asset_device - read the device codename from a ROM file name.
+# @param $1 file name, e.g. lineage-23.2-20261216-UNOFFICIAL-hltekor.zip (a -HHMM suffix is allowed)
+# @return prints the codename (empty if the name doesn't match)
+asset_device() {
+    echo "$1" | sed -n 's/^lineage-.*-UNOFFICIAL-\([a-z0-9]*\)[-.].*/\1/p'
+}
+
+# main - build the feed entry for the zip and put it first in <device>.json (replacing an entry with
+# the same sha256, so running it twice is harmless; the file is created if it doesn't exist).
 # @param $@ the script arguments (see Usage)
-# @return 0 on success, prints the new entry
+# @return 0 on success, prints the feed file and the new entry
 main() {
-    [ $# -ge 2 ] || { sed -n '5,9p' "$0"; exit 1; }
+    [ $# -ge 2 ] || { sed -n '6,12p' "$0"; exit 1; }
     local zip=$1 tag=$2 asset=${3:-$(basename "$1")}
-    local version
+    local version device feed
     version=$(basename "$zip" | sed -n 's/^lineage-\([0-9.]*\)-.*/\1/p')
-    python3 - "$FEED" <<PY
+    device=${DEVICE:-$(asset_device "$asset")}
+    [ -n "$device" ] || { echo "can't tell the device from '$asset': set DEVICE=<codename>" >&2; exit 1; }
+    feed="$FEED_DIR/$device.json"
+    echo "feed: $feed"
+    python3 - "$feed" <<PY
 import json, sys
 feed_path = sys.argv[1]
 entry = {
