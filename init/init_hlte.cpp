@@ -45,10 +45,11 @@ void vendor_load_properties()
         set_ro_product_prop("device", "hlte");
         set_ro_product_prop("fingerprint", "samsung/hltexx/hlte:5.0/LRX21V/N9005XXSGBRI2:user/release-keys");
         set_ro_product_prop("model", "SM-N9005");
-        set_ro_product_prop("name", "hlte");
+        set_ro_product_prop("name", "hltexx");
         gsm_properties("9", "gsm");
     } else if (bootloader.find("N900P") == 0) {
         /* hltespr - Sprint */
+        property_override("ro.build.flavor", "hltespr-user");
         property_override("ro.build.description", "hltespr-user 5.0 LRX21V N900PVPSEPL1 release-keys");
         set_ro_product_prop("device", "hltespr");
         set_ro_product_prop("fingerprint", "samsung/hltespr/hltespr:5.0/LRX21V/N900PVPSEPL1:user/release-keys");

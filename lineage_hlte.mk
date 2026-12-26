@@ -20,3 +20,9 @@ $(call inherit-product, device/samsung/hlte/full_hlte.mk)
 
 PRODUCT_DEVICE := hlte
 PRODUCT_NAME := lineage_hlte
+
+# Names of the original software; init_hlte.cpp sets the ones of the other variants
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    DeviceProduct=hltexx \
+    BuildFlavor=hltexx-user \
+    BuildDesc="hltexx-user 5.0 LRX21V N9005XXSGBRI2 release-keys"
