@@ -16,6 +16,10 @@ function blob_fixup() {
     case "${1}" in
         vendor/lib/libsec-ril.*)
             "${PATCHELF}" --replace-needed libcutils.so libcutils-v29.so "${2}"
+            # Samsung's libril is built as libril_samsung.so (msm8974-common), and bionic no
+            # longer has LD_SHIM_LIBS: without both, rild can't load the blob and exits.
+            "${PATCHELF_0_17_2}" --replace-needed libril.so libril_samsung.so "${2}"
+            "${PATCHELF_0_17_2}" --add-needed libshim_secril.so "${2}"
             ;;
     esac
 }
